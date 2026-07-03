@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brad's Computer Repairs | Computer Repair in Mayaro, Trinidad & Tobago</title>
+    <meta name="description" content="Fast & affordable computer repair in Mayaro, Trinidad. Brad's Computer Repairs handles laptops, desktops, viruses, data recovery, and more. 24/7 service. Call (868) 781-7392.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a2e;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00d4aa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #00d4aa;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #00d4aa;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #00d4aa;
+            color: #1a1a2e;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #00d4aa;
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,212,170,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #00d4aa;
+            color: #00d4aa;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: #00d4aa;
+            color: #1a1a2e;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Services */
+        .services {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .feature h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            color: #555;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            border-color: #00d4aa;
+        }
+
+        .pricing-card.featured {
+            border-color: #00d4aa;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00d4aa;
+            color: #1a1a2e;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .pricing-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .pricing-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .pricing-card ul li:before {
+            content: "✓ ";
+            color: #00d4aa;
+            font-weight: bold;
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 2rem;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 4rem 0;
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            color: #00d4aa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-info a {
+            color: #00d4aa;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f1e;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Brad's Computer Repairs</div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">🟢 Available Now — 24/7</div>
+            <h1>Fast & Affordable <span>Computer Repair</span> in Mayaro</h1>
+            <p>Laptops, desktops, viruses, data recovery — Brad fixes it all. Local, honest, and available anytime you need.</p>
+            <a href="#contact" class="btn">Get a Free Quote</a>
+            <a href="tel:8687817392" class="btn btn-outline">Call (868) 781-7392</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">What We Fix</h2>
+            <p class="section-subtitle">No job too big or small. If it has a screen or a chip, Brad can handle it.</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Laptop Repair</h3>
+                    <p>Screen replacements, keyboard fixes, charging ports, overheating, and more.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🖥️</div>
+                    <h3>Desktop Repair</h3>
+                    <p>Hardware upgrades, power issues, custom builds, and performance tuning.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Virus & Malware Removal</h3>
+                    <p>Full system cleanup. We remove threats and get your PC running clean again.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💾</div>
+                    <h3>Data Recovery</h3>
+                    <p>Deleted files, hard drive failure, corrupted drives — we recover what matters.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Speed Up Slow PC</h3>
+                    <p>SSD upgrades, RAM installation, software cleanup — make your old PC feel new.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Network & WiFi</h3>
+                    <p>Router setup, WiFi extension, network troubleshooting for home and office.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Locals Trust Brad</h2>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🏠</div>
+                    <div>
+                        <h3>Local & Available 24/7</h3>
+                        <p>Brad is right here in Mayaro. Drop off anytime, or call for a house call. We're always open.</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <div>
+                        <h3>Your Privacy Matters</h3>
+                        <p>We never snoop through your files. Your data stays private and secure, guaranteed.</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⏱️</div>
+                    <div>
+                        <h3>Fast Turnaround</h3>
+                        <p>Most repairs completed quickly. We know you need your computer back ASAP.</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <div>
+                        <h3>No Fix, No Fee</h3>
+                        <p>Free diagnostics. If we can't fix it, you don't pay. Simple as that.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Honest Pricing</h2>
+            <p class="section-subtitle">No hidden fees. No surprises. Cash only.</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Diagnostic</h3>
+                    <div class="price">FREE</div>
+                    <p>We'll tell you what's wrong before you spend a dime.</p>
+                    <ul>
+                        <li>Full hardware check</li>
+                        <li>Software assessment</li>
+                        <li>Repair estimate</li>
+                        <li>No obligation</li>
+                    </ul>
+                    <a href="#contact" class="btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="badge">MOST POPULAR</div>
+                    <h3>Standard Repair</h3>
+                    <div class="price">$100<span> TT</span></div>
+                    <p>Virus removal, software fixes, tune-ups, and minor hardware repairs.</p>
+                    <ul>
+                        <li>Everything in Diagnostic</li>
+                        <li>Virus & malware removal</li>
+                        <li>System cleanup & speedup</li>
+                        <li>Minor hardware fixes</li>
+                    </ul>
+                    <a href="#contact" class="btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Major Repair</h3>
+                    <div class="price">Quote<span> after diag</span></div>
+                    <p>Screen replacement, data recovery, motherboard repair, and complex issues.</p>
+                    <ul>
+                        <li>Everything in Standard</li>
+                        <li>Parts & labor included</li>
+                        <li>Data backup included</li>
+                        <li>Quoted before work begins</li>
+                    </ul>
+                    <a href="#contact" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <p class="pricing-note">🏠 House calls available starting from $300 TT. Call for a quote based on your location.</p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Get In Touch</h2>
+            <p class="section-subtitle" style="color: #aaa;">Drop by, call, or send a message. Brad is here to help.</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>📍 Visit Us</h3>
+                    <p>Chrysostom Road, Mafeking</p>
+                    <p>Mayaro, Trinidad & Tobago</p>
+                    <br>
+
+                    <h3>📞 Call or Text</h3>
+                    <p><a href="tel:8687817392">(868) 781-7392</a></p>
+                    <br>
+
+                    <h3>🕐 Hours</h3>
+                    <p>Monday — Sunday</p>
+                    <p>Open 24 Hours</p>
+                    <br>
+
+                    <h3>📧 Email</h3>
+                    <p><a href="mailto:bradlambkin09@gmail.com">bradlambkin09@gmail.com</a></p>
+                    <br>
+
+                    <h3>💵 Payment</h3>
+                    <p>Cash only</p>
+                </div>
+
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/xbdvpqla" method="POST">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                        <input type="email" name="email" placeholder="Your Email" required>
+                        <input type="tel" name="phone" placeholder="Your Phone">
+                        <textarea name="message" placeholder="Tell Brad what's wrong with your computer..." required></textarea>
+                        <button type="submit" class="btn btn-block">Send Message</button>
+                    </form>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                        Or just call or text! We reply fast.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Brad's Computer Repairs. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Computer Repair in Mayaro, Trinidad & Tobago | 3+ Years Experience</p>
+        </div>
+    </footer>
+
+</body>
+</html>
